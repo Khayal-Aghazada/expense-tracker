@@ -1,0 +1,181 @@
+:root {
+  color-scheme: dark;
+  --scheme: dark;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size: 14px;
+
+  --text: rgba(255, 255, 255, 0.92);
+  --text-muted: rgba(255, 255, 255, 0.6);
+
+  --accent: #6ea8ff;
+  --accent-strong: #8bbaff;
+  --accent-soft: rgba(110, 168, 255, 0.16);
+  --accent-glow: 0 0 24px rgba(110, 168, 255, 0.4);
+  --on-accent: #0b1220;
+  --income: #4ade80;
+  --expense: #f87171;
+  --warning: #fbbf24;
+  --income-border: rgba(74, 222, 128, 0.5);
+  --expense-border: rgba(248, 113, 113, 0.5);
+  --expense-soft: rgba(248, 113, 113, 0.16);
+  --expense-soft-strong: rgba(248, 113, 113, 0.26);
+  --warning-soft: rgba(251, 191, 36, 0.16);
+
+  --bg-base: #0b0e17;
+  --bg-overlay: rgba(10, 12, 20, 0.05);
+  --bg-photo-overlay: rgba(8, 10, 18, 0.55);
+  --scrim: rgba(10, 12, 20, 0.55);
+  --orb-a: rgba(110, 168, 255, 0.6);
+  --orb-b: rgba(236, 72, 153, 0.55);
+  --orb-c: rgba(74, 222, 128, 0.5);
+  --bg-mesh:
+    radial-gradient(60% 50% at 12% 10%, rgba(110, 168, 255, 0.5), transparent 90%),
+    radial-gradient(55% 45% at 88% 18%, rgba(167, 139, 250, 0.42), transparent 90%),
+    radial-gradient(60% 55% at 70% 95%, rgba(74, 222, 128, 0.28), transparent 90%),
+    radial-gradient(45% 40% at 40% 55%, rgba(236, 72, 153, 0.18), transparent 90%);
+
+  --surface-bg: rgba(18, 24, 42, 0.74);
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-hover: rgba(255, 255, 255, 0.11);
+  --glass-bg-input: rgba(255, 255, 255, 0.035);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+  --glass-blur: blur(28px) saturate(220%) brightness(1.08);
+  --popup-bg: rgba(27, 32, 48, 0.62);
+  --popup-solid: #1b2030;
+  --menu-bg: rgba(27, 32, 48, 0.5);
+  --separator: rgba(255, 255, 255, 0.07);
+  --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --radius-panel: 20px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+
+  --transition: 150ms ease;
+
+  --gap: 12px;
+  --control-height: 44px;
+  --control-bg: var(--glass-bg-input);
+  --control-border: 1px solid rgba(255, 255, 255, 0.12);
+  --control-padding: 0 18px;
+  --placeholder: rgba(255, 255, 255, 0.5);
+
+  --card-aspect: 1.586;
+  --card-min-width: 300px;
+  --card-gap: 20px;
+  --card-border: 1px solid rgba(255, 255, 255, 0.18);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --card-tint-eur: linear-gradient(135deg, rgba(110, 168, 255, 0.36), rgba(110, 168, 255, 0.05));
+  --card-tint-azn: linear-gradient(135deg, rgba(74, 222, 128, 0.32), rgba(74, 222, 128, 0.05));
+  --card-tint-usd: linear-gradient(135deg, rgba(167, 139, 250, 0.36), rgba(167, 139, 250, 0.05));
+  --card-add-border: 2px dashed rgba(255, 255, 255, 0.28);
+
+  --check-size: 20px;
+  --check-radius: 6px;
+  --check-border: 1.5px solid rgba(255, 255, 255, 0.35);
+  --check-mark: #fff;
+  --check-glow: 0 0 0 4px var(--accent-soft), 0 0 14px rgba(110, 168, 255, 0.35);
+
+  --cat-salary: #22c55e;
+  --cat-bank: #3b82f6;
+  --cat-family: #ec4899;
+  --cat-groceries: #84cc16;
+  --cat-entertainment: #a855f7;
+  --cat-cafe: #f97316;
+  --cat-shopping: #14b8a6;
+  --cat-internet: #6366f1;
+  --cat-rent: #06b6d4;
+  --cat-transport: #eab308;
+  --cat-debt: #ef4444;
+  --cat-other: #94a3b8;
+  --cat-total: #3b82f6;
+  --cat-custom-0: #f43f5e;
+  --cat-custom-1: #d946ef;
+  --cat-custom-2: #8b5cf6;
+  --cat-custom-3: #0ea5e9;
+  --cat-custom-4: #10b981;
+  --cat-custom-5: #f59e0b;
+  --cat-custom-6: #fb7185;
+  --cat-custom-7: #64748b;
+
+  --chart-text: rgba(255, 255, 255, 0.6);
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-label: #fff;
+  --goal-track: rgba(255, 255, 255, 0.08);
+  --goal-selected-bg: rgba(255, 255, 255, 0.09);
+  --tooltip-bg: #1b2030;
+  --tooltip-border: rgba(255, 255, 255, 0.14);
+  --tooltip-text: #fff;
+
+  --edge: 24px;
+  --sidebar-width: 72px;
+  --topbar-height: 56px;
+  --content-width: 1080px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --scheme: light;
+
+  --text: rgba(15, 23, 42, 0.9);
+  --text-muted: rgba(15, 23, 42, 0.68);
+
+  --accent: #1d5fd1;
+  --accent-strong: #174ba6;
+  --accent-soft: rgba(29, 95, 209, 0.12);
+  --accent-glow: 0 0 20px rgba(29, 95, 209, 0.25);
+  --on-accent: #fff;
+  --income: #15803d;
+  --expense: #b91c1c;
+  --warning: #92600a;
+  --income-border: rgba(21, 128, 61, 0.5);
+  --expense-border: rgba(185, 28, 28, 0.5);
+  --expense-soft: rgba(185, 28, 28, 0.12);
+  --expense-soft-strong: rgba(185, 28, 28, 0.2);
+  --warning-soft: rgba(146, 96, 10, 0.14);
+
+  --bg-base: #dbe3f2;
+  --bg-overlay: rgba(219, 227, 242, 0.1);
+  --bg-photo-overlay: rgba(219, 227, 242, 0.35);
+  --scrim: rgba(15, 23, 42, 0.35);
+  --orb-a: rgba(59, 130, 246, 0.5);
+  --orb-b: rgba(236, 72, 153, 0.35);
+  --orb-c: rgba(34, 197, 94, 0.3);
+  --bg-mesh:
+    radial-gradient(60% 50% at 12% 10%, rgba(110, 168, 255, 0.7), transparent 90%),
+    radial-gradient(55% 45% at 88% 18%, rgba(167, 139, 250, 0.6), transparent 90%),
+    radial-gradient(60% 55% at 70% 95%, rgba(74, 222, 128, 0.4), transparent 90%),
+    radial-gradient(45% 40% at 40% 55%, rgba(244, 114, 182, 0.3), transparent 90%);
+
+  --surface-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-bg-hover: rgba(255, 255, 255, 0.4);
+  --glass-bg-input: rgba(255, 255, 255, 0.26);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+  --popup-bg: rgba(240, 245, 255, 0.6);
+  --popup-solid: #e4eaf6;
+  --menu-bg: rgba(240, 245, 255, 0.5);
+  --separator: rgba(15, 23, 42, 0.1);
+  --shadow-panel: 0 16px 48px rgba(30, 41, 80, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  --control-border: 1px solid rgba(15, 23, 42, 0.16);
+  --placeholder: rgba(15, 23, 42, 0.5);
+
+  --card-border: 1px solid rgba(15, 23, 42, 0.14);
+  --card-shadow: 0 10px 30px rgba(30, 41, 80, 0.16);
+  --card-shadow-hover: 0 18px 44px rgba(30, 41, 80, 0.26);
+  --card-add-border: 2px dashed rgba(15, 23, 42, 0.3);
+
+  --check-border: 1.5px solid rgba(15, 23, 42, 0.4);
+  --check-glow: 0 0 0 4px var(--accent-soft), 0 0 14px rgba(29, 95, 209, 0.25);
+
+  --chart-text: rgba(15, 23, 42, 0.7);
+  --chart-grid: rgba(15, 23, 42, 0.1);
+  --chart-label: rgba(15, 23, 42, 0.9);
+  --goal-track: rgba(15, 23, 42, 0.08);
+  --goal-selected-bg: rgba(255, 255, 255, 0.5);
+  --tooltip-bg: #e4eaf6;
+  --tooltip-border: rgba(15, 23, 42, 0.16);
+  --tooltip-text: rgba(15, 23, 42, 0.9);
+}

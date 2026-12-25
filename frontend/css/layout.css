@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-padding-top: calc(var(--topbar-offset, 0px) + var(--edge) * 2);
+}
+
+body {
+  background:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    var(--bg-mesh),
+    var(--bg-base);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.has-bg-photo body {
+  background: var(--bg-base);
+}
+
+html.has-bg-photo body::after {
+  content: "";
+  position: fixed;
+  inset: -48px;
+  z-index: -2;
+  background:
+    linear-gradient(var(--bg-photo-overlay), var(--bg-photo-overlay)),
+    var(--bg-photo) center / cover no-repeat;
+  filter: blur(var(--bg-blur, 0px));
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle 28vmax at 20% 30%, var(--orb-a), transparent 70%),
+    radial-gradient(circle 24vmax at 80% 25%, var(--orb-b), transparent 70%),
+    radial-gradient(circle 30vmax at 60% 85%, var(--orb-c), transparent 70%);
+  filter: blur(30px);
+  animation: orb-drift 28s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 0 calc(var(--edge) + var(--sidebar-width) + var(--edge));
+}
+
+.sidebar {
+  position: fixed;
+  top: var(--edge);
+  bottom: var(--edge);
+  left: var(--edge);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: var(--sidebar-width);
+  padding: 18px 0;
+}
+
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 4px 14px rgba(110, 168, 255, 0.35));
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar .avatar-btn {
+  margin-top: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--edge) 0 48px;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: var(--edge);
+  z-index: 6;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-height: var(--topbar-height);
+  padding: 8px 8px 8px 22px;
+  background: var(--menu-bg);
+  backdrop-filter: blur(36px) saturate(220%) brightness(1.08);
+  border: var(--glass-border);
+  border-radius: calc(var(--topbar-height) / 2);
+  box-shadow: var(--shadow-panel);
+}
+
+.topbar-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: none;
+  margin-right: 8px;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.topbar-subtitle {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --edge: 12px;
+  }
+
+  .shell {
+    padding: 0 var(--edge) calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .sidebar {
+    top: auto;
+    right: var(--edge);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    width: auto;
+    height: 64px;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  .sidebar .avatar-btn {
+    margin-top: 0;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .nav {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+  }
+
+  .nav .nav-link {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .content,
+  .screen {
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px 8px;
+    padding: 8px 8px 8px 16px;
+  }
+
+  .topbar-heading {
+    flex: 1 1 0;
+    margin-right: 0;
+  }
+}
