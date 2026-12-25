@@ -2,6 +2,18 @@
 
 Multi-user personal finance app. FastAPI, SQLite, vanilla JS. Runs locally on Windows. Spec: `SPEC.md`. Licences: `THIRD_PARTY_LICENSES.md`.
 
+## Screenshots
+
+All data shown is made up.
+
+![Overview with balances, trend and categories](docs/screenshots/overview.png)
+
+| Calendar | Reports |
+|---|---|
+| ![Calendar with daily totals](docs/screenshots/calendar.png) | ![Top expenses and earnings](docs/screenshots/reports.png) |
+
+<img src="docs/screenshots/mobile.png" alt="Overview on a phone" width="260">
+
 ## Install
 
 Requires Windows and Python 3.12. No other setup.
